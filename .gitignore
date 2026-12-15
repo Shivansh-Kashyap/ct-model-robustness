@@ -1,0 +1,9 @@
+/organamnist*.npz
+/reproductions/
+/.matplotlib/
+.venv/
+__pycache__/
+*.pt
+**/*_predictions/
+**/*_predictions.npz
+!/experiments/native64_b10_s42/validation_predictions.npz

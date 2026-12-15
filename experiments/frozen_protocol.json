@@ -1,0 +1,25 @@
+{
+  "files": {
+    "Experiment Protocol.md": "d6b1f4c660c440e28ae4ca62a781fb93e9a39f791d5535d68908be9498ae77f8",
+    "run_experiment.py": "fcd9db0966e1d1afe9237e0c74fd5abfd5241b845cdbedcc3ca14a1c65f91ebe"
+  },
+  "splits_sha256": "274473b9ec22ad3b19cb8c0c45066487aa3de3b38ef17ed4a46775404e13690e",
+  "torch": "2.11.0+cu128",
+  "numpy": "2.5.4",
+  "seeds": [
+    7,
+    42,
+    123
+  ],
+  "budgets": [
+    0.1,
+    0.3,
+    1.0
+  ],
+  "arms": [
+    "resized28",
+    "native64"
+  ],
+  "selection_n": 3245,
+  "calibration_n": 3246
+}

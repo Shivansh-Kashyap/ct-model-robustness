@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "runs": 18,
+  "samples_per_run": 17778,
+  "checks": [
+    "finite saved logits",
+    "consistent test labels across all runs",
+    "normalized probabilities",
+    "independent sklearn log loss",
+    "independent confusion matrices and macro recall",
+    "independent macro F1",
+    "temperature scaling preserves class predictions"
+  ]
+}
