@@ -31,8 +31,10 @@ For a guided training run, download `organamnist_64.npz` from the [official MedM
 
 For a fresh full benchmark, use a separate working copy containing the scripts and [experiment protocol](Experiment%20Protocol.md), with a clean output directory. Add both `organamnist.npz` and `organamnist_64.npz` to that copy. On a CUDA-enabled PyTorch installation, run `python run_experiment.py prepare`, `python run_experiment.py train`, and `python run_experiment.py test` in order. Then use the `--help` of each study script to see its preparation, evaluation, and summarization commands. Small numerical differences can arise from device and library versions.
 
-## Contributions
+## What I investigated
 
-Shivansh Kashyap reviewed the project code, personally reproduced a training run, and experimented with the maximum epoch limit and early-stopping patience. After reviewing the implementation and considering the experimental findings, he chose further directions for investigation, including comparisons across image-quality conditions and targeted augmentation. Codex assisted with implementing and running the broader benchmark, analysis, and documentation. The model comparison and reproduction notes describe the work at the level of the measured experiments.
+After reviewing the training code, I reproduced a run using 10% of the OrganAMNIST training set. To see whether more training would help, I raised the epoch limit from 20 to 30 and increased the early-stopping patience. In my GPU run, training loss kept falling, but validation loss was lowest at epoch 20.
+
+What interested me most was how image quality changed which model performed best. Models trained on higher-resolution images led on clean inputs but fell behind when the images lost detail or noise became severe. For the follow-up study, I wanted to know whether adding noise during training could improve recall on noisy images without hurting performance on clean ones.
 
 Dataset credit: [MedMNIST+](https://zenodo.org/records/10519652) and [MedMNIST v2](https://doi.org/10.1038/s41597-022-01721-8).
